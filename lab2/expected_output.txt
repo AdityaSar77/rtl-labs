@@ -1,0 +1,51 @@
+=== FSM Pattern Detector Tests ===
+Pattern: 1011 (overlapping allowed)
+
+Test 1: Reset behavior
+PASS: Output during reset (match=0)
+
+Test 2: All zeros (no match)
+PASS: After 0 (match=0)
+PASS: After 00 (match=0)
+PASS: After 000 (match=0)
+PASS: After 0000 (match=0)
+
+Test 3: Single pattern 1011
+PASS: After 1 (match=0)
+PASS: After 10 (match=0)
+PASS: After 101 (match=0)
+PASS: After 1011 - MATCH! (match=1)
+
+Test 4: False start 1010
+PASS: After 1010 (no match) (match=0)
+
+Test 5: Overlapping patterns
+PASS: After 1 (match=0)
+PASS: After 10 (match=0)
+PASS: After 101 (match=0)
+PASS: After 1011 - MATCH 1! (match=1)
+PASS: After 10110 (match=0)
+PASS: After 101101 (match=0)
+PASS: After 1011011 - MATCH 2! (match=1)
+
+Test 6: Back-to-back patterns 10111011
+PASS: After 1 (from previous 1011) (match=1)
+PASS: After 10 (match=0)
+PASS: After 101 (match=0)
+PASS: After 1011 - MATCH! (match=1)
+
+Test 7: Reset clears detection
+PASS: Before reset (from 1011) (match=1)
+PASS: During reset (match=0)
+PASS: After reset: 1 (match=0)
+PASS: After reset: 10 (match=0)
+PASS: After reset: 101 (match=0)
+PASS: After reset: 1011 - MATCH! (match=1)
+
+Test 8: All ones (no match)
+PASS: After 1 (from previous 1011) (match=1)
+PASS: After 11 (match=0)
+PASS: After 111 (match=0)
+PASS: After 1111 (match=0)
+
+=== All Tests Complete ===

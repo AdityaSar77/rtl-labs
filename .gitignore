@@ -1,0 +1,17 @@
+# Verilator simulation artifacts
+*/sim/obj_dir/
+*/sim/grade_obj_dir/
+*/sim/*.vcd
+*/sim/*.fst
+*/sim/actual_output.txt
+*/sim/filtered_output.txt
+*/sim/diff_output.txt
+
+# Editor backup files
+*~
+*.swp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+=== Counter Grading Tests ===
+
+Test 1: Reset
+PASS: Counter is 0 after reset
+
+Test 2: Disabled counter
+PASS: Counter stays at 0 when disabled
+
+Test 3: Counting up
+PASS: Counter incremented to 1
+PASS: Counter incremented to 2
+
+Test 4: Overflow behavior
+Counter at 14
+PASS: Counter incremented to 15
+PASS: Counter wrapped to 0
+
+Test 5: Disable mid-count
+PASS: Counter stopped at 3 when disabled
+
+Test 6: Re-enable counter
+PASS: Counter resumed to 4
+
+=== All Tests Complete ===

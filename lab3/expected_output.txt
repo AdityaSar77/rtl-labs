@@ -1,0 +1,34 @@
+=== Flexible Shift Register Tests ===
+NUM_BITS=8
+
+Test 1: Reset behavior
+PASS: Output during reset (parallel_out=00000000)
+PASS: After reset (parallel_out X-free: 00000000)
+
+Test 2: Hold behavior
+PASS: Hold with no enables (still 0) (parallel_out=00000000)
+
+Test 3: Parallel load
+PASS: Load 0xA5 (parallel_out=10100101)
+PASS: Hold retains 0xA5 (parallel_out=10100101)
+
+Test 4: Shift operation (RIGHT shift assumed, serial_in enters MSB)
+PASS: Shift in 1 (parallel_out=11010010)
+PASS: Shift in 0 (parallel_out=01101001)
+PASS: Shift in 1 (parallel_out=10110100)
+
+Test 5: Control priority (load overrides shift)
+PASS: Load+Shift asserted: expect load 0x3C (parallel_out=00111100)
+
+Test 6: Multiple consecutive shifts
+PASS: After 4 more shifts (1,1,0,0) (parallel_out=00110011)
+
+Test 7: Reset clears register mid-stream
+PASS: Shift once before reset (parallel_out=10011001)
+PASS: During reset clears register (parallel_out=00000000)
+
+Test 8: Post-reset load then shift
+PASS: Load 0xF0 after reset (parallel_out=11110000)
+PASS: Shift in 1 after load (parallel_out=11111000)
+
+=== All Tests Complete ===

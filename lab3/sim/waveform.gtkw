@@ -1,0 +1,40 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Fri Dec 26 16:22:23 2025
+[*]
+[dumpfile] "/home/remysarkar/rtl-labs/lab3/sim/waveform.vcd"
+[dumpfile_mtime] "Fri Dec 26 16:20:42 2025"
+[dumpfile_size] 1915
+[savefile] "/home/remysarkar/rtl-labs/lab3/sim/waveform.gtkw"
+[timestart] 0
+[size] 2560 1368
+[pos] -84 -391
+*-4.880918 55 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] TOP.
+[treeopen] TOP.tb_flex_shift_reg.
+[sst_width] 276
+[signals_width] 204
+[sst_expanded] 1
+[sst_vpaned_height] 425
+@28
+[color] 2
+TOP.tb_flex_shift_reg.dut.clk
+[color] 2
+TOP.tb_flex_shift_reg.dut.nRST
+[color] 1
+TOP.tb_flex_shift_reg.dut.enable
+[color] 3
+TOP.tb_flex_shift_reg.dut.load
+[color] 1
+TOP.tb_flex_shift_reg.dut.serial_in
+@29
+[color] 3
+TOP.tb_flex_shift_reg.dut.parallel_in[3:0]
+@28
+[color] 6
+TOP.tb_flex_shift_reg.dut.serial_out
+@29
+[color] 6
+TOP.tb_flex_shift_reg.dut.parallel_out[3:0]
+[pattern_trace] 1
+[pattern_trace] 0
