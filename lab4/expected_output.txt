@@ -1,0 +1,48 @@
+=== Parameterized Counter Tests ===
+NUM_BITS=8
+
+Test 1: Reset behavior
+PASS: During reset count is 0 (count_value=0 / 0x0)
+PASS: During reset (X-free: count_value=00000000 terminal_cnt=0)
+PASS: During reset terminal_cnt reflects count==terminal (terminal_cnt=0)
+
+Test 2: Hold when enable=0, load=0
+PASS: Hold retains value (count_value=0 / 0x0)
+PASS: terminal_cnt correct while holding (terminal_cnt=0)
+
+Test 3: Load sets counter (load has priority over enable)
+PASS: Load to 5 with enable=1 (count_value=5 / 0x5)
+PASS: terminal_cnt after load (terminal_cnt=0)
+PASS: Load to 7 with enable=0 (count_value=7 / 0x7)
+PASS: terminal_cnt after load (enable=0) (terminal_cnt=0)
+
+Test 4: Count up when enabled
+PASS: Increment once (count_value=8 / 0x8)
+PASS: Increment twice (count_value=9 / 0x9)
+PASS: Increment three times (count_value=10 / 0xa)
+PASS: terminal_cnt during counting (terminal_cnt=1)
+
+Test 5: Terminal count assertion at terminal value
+PASS: Load to 8 (count_value=8 / 0x8)
+PASS: At 8, terminal_cnt low (terminal_cnt=0)
+PASS: Increment to 9 (count_value=9 / 0x9)
+PASS: At 9, terminal_cnt low (terminal_cnt=0)
+PASS: Increment to 10 (count_value=10 / 0xa)
+PASS: At 10, terminal_cnt high (terminal_cnt=1)
+
+Test 6: Rollover to 0 on next enabled cycle after terminal
+PASS: After terminal, rollover to 0 (count_value=0 / 0x0)
+PASS: After rollover, terminal_cnt low (terminal_cnt=0)
+
+Test 7: Hold at terminal when enable=0 (no rollover without enable)
+PASS: Load exactly terminal value (count_value=10 / 0xa)
+PASS: terminal_cnt high at terminal (terminal_cnt=1)
+PASS: Hold keeps terminal value when enable=0 (count_value=10 / 0xa)
+PASS: terminal_cnt remains high while holding at terminal (terminal_cnt=1)
+
+Test 8: Reset mid-stream clears count
+PASS: Reset clears count to 0 (count_value=0 / 0x0)
+PASS: After reset asserted (X-free: count_value=00000000 terminal_cnt=0)
+PASS: After reset deasserted (X-free: count_value=00000001 terminal_cnt=0)
+
+=== All Tests Complete ===
